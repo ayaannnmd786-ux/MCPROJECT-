@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metro Lines &amp; Map · Hyderabad Metro Smart Companion</title>
+    <meta
+      name="description"
+      content="Explore Hyderabad Metro's Red, Blue, and Green Lines with an interactive schematic route map, ordered station directories, and interchange station details."
+    />
+    <meta property="og:title" content="Metro Lines &amp; Map · Hyderabad Metro Smart Companion" />
+    <meta
+      property="og:description"
+      content="Interactive Hyderabad Metro route map showing ordered stations and interchange hubs at Ameerpet, MGBS, and Parade Ground."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="corridor-stripe" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link" aria-label="Hyderabad Metro Smart Companion home">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="#101920" />
+            <path d="M6 11H16L22 21H26" stroke="#c92a37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M6 21H12L17 11H26" stroke="#3aa0e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="20" y1="9" x2="20" y2="23" stroke="#2cb171" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="16.5" cy="14.5" r="2.2" fill="#f0a429" />
+          </svg>
+          <span>Hyderabad Metro</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="lines.html" class="nav-link" aria-current="page">Lines</a>
+          <a href="estimator.html" class="nav-link">Estimator</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="estimator.html" class="btn btn--primary btn--sm">Plan Journey</a>
+        </div>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+        <div class="mobile-nav-list">
+          <a href="index.html">Home</a>
+          <a href="lines.html" aria-current="page">Lines &amp; Map</a>
+          <a href="estimator.html">Journey Estimator</a>
+          <a href="about.html">About</a>
+          <a href="estimator.html" class="btn btn--primary">Plan Journey</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="page-masthead">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Metro Lines &amp; Map</span>
+          </nav>
+          <h1>Metro Lines and Station Map</h1>
+          <p>
+            Filter by corridor to focus on the Red Line, Blue Line, or Green Line. Tap or hover any station marker on the schematic map to inspect connections and launch the journey estimator.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <!-- Interactive Corridor Filter Controls -->
+          <div class="filter-toolbar">
+            <div class="segmented-group" role="group" aria-label="Filter metro corridors">
+              <button type="button" class="seg-btn is-active" data-line-filter="all" aria-pressed="true">
+                All Lines
+              </button>
+              <button type="button" class="seg-btn" data-line-filter="red" aria-pressed="false">
+                <span class="seg-swatch seg-swatch--red" aria-hidden="true"></span>
+                Red Line (27)
+              </button>
+              <button type="button" class="seg-btn" data-line-filter="blue" aria-pressed="false">
+                <span class="seg-swatch seg-swatch--blue" aria-hidden="true"></span>
+                Blue Line (23)
+              </button>
+              <button type="button" class="seg-btn" data-line-filter="green" aria-pressed="false">
+                <span class="seg-swatch seg-swatch--green" aria-hidden="true"></span>
+                Green Line (9)
+              </button>
+            </div>
+
+            <a href="estimator.html" class="btn btn--primary btn--sm">Estimate a journey →</a>
+          </div>
+
+          <!-- Schematic Map + Station Inspector -->
+          <div class="map-workspace">
+            <div class="map-card">
+              <div class="map-card-header">
+                <h2 class="map-card-title">Schematic Transit Network Map</h2>
+                <div class="map-legend">
+                  <span class="legend-item"><span class="line-swatch line-swatch--red" style="background:#c92a37;"></span>Red</span>
+                  <span class="legend-item"><span class="line-swatch line-swatch--blue" style="background:#0067a5;"></span>Blue</span>
+                  <span class="legend-item"><span class="line-swatch line-swatch--green" style="background:#137a48;"></span>Green</span>
+                  <span class="legend-item"><span class="legend-dot legend-dot--interchange"></span>Interchange</span>
+                </div>
+              </div>
+              <div id="lines-map-stage" class="map-stage">
+                <div id="lines-map-tooltip" class="map-tooltip" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <aside class="inspector-card" aria-label="Selected station details">
+              <div class="inspector-kicker">Selected Station</div>
+              <h2 id="inspector-name" class="inspector-name">Ameerpet</h2>
+              <div id="inspector-corridors" class="inspector-corridors"></div>
+              <p id="inspector-desc" class="inspector-desc">
+                Select any station on the map or directory list below to view its corridor and adjacent stops.
+              </p>
+              <dl class="inspector-facts">
+                <div class="inspector-fact-row">
+                  <dt>Station type</dt>
+                  <dd id="inspector-role">Interchange hub</dd>
+                </div>
+                <div class="inspector-fact-row">
+                  <dt>Adjacent stops</dt>
+                  <dd id="inspector-neighbors">S.R. Nagar, Punjagutta, Begumpet, Madhura Nagar</dd>
+                </div>
+              </dl>
+              <div class="inspector-actions">
+                <a id="inspector-from-link" href="estimator.html?from=ameerpet" class="btn btn--primary">Start journey from here</a>
+                <a id="inspector-to-link" href="estimator.html?to=ameerpet" class="btn btn--outline">Set as destination</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three Interchange Hubs Summary -->
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Transfer Points</span>
+              <h2 class="section-title">Interchange stations</h2>
+              <p class="section-lead">
+                These three stations link Hyderabad Metro's operational corridors together so riders can transfer inside the concourse without exiting the fare gates.
+              </p>
+            </div>
+          </div>
+
+          <div class="interchange-grid">
+            <article class="interchange-card">
+              <h3>Ameerpet</h3>
+              <div class="interchange-pair">
+                <span class="line-swatch" style="background:#c92a37;"></span>Red Line
+                <span aria-hidden="true">↔</span>
+                <span class="line-swatch" style="background:#0067a5;"></span>Blue Line
+              </div>
+              <p>Connects the Miyapur–L.B. Nagar trunk line with the Nagole–Raidurg corridor toward Begumpet, Jubilee Hills, and HITEC City.</p>
+            </article>
+
+            <article class="interchange-card">
+              <h3>MG Bus Station (MGBS)</h3>
+              <div class="interchange-pair">
+                <span class="line-swatch" style="background:#c92a37;"></span>Red Line
+                <span aria-hidden="true">↔</span>
+                <span class="line-swatch" style="background:#137a48;"></span>Green Line
+              </div>
+              <p>Major southern interchange serving the Mahatma Gandhi Bus Station precinct and connecting Corridor I with Corridor II.</p>
+            </article>
+
+            <article class="interchange-card">
+              <h3>Parade Ground / JBS</h3>
+              <div class="interchange-pair">
+                <span class="line-swatch" style="background:#0067a5;"></span>Blue Line
+                <span aria-hidden="true">↔</span>
+                <span class="line-swatch" style="background:#137a48;"></span>Green Line
+              </div>
+              <p>Northern Secunderabad interchange linking Blue Line trains (Parade Ground) with the Green Line terminal (JBS Parade Ground).</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ordered Station Directory (Populated dynamically by script.js) -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Sequential Station Index</span>
+              <h2 class="section-title">Stations in travel order</h2>
+              <p class="section-lead">
+                Click any station below to highlight its marker on the schematic map above and read its station details.
+              </p>
+            </div>
+          </div>
+
+          <div id="corridor-lists"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">Hyderabad Metro Smart Companion</div>
+            <p class="footer-summary">
+              A static transit-wayfinding companion built to make Hyderabad Metro lines, interchanges, and journey planning clear for everyday commuters and first-time passengers.
+            </p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="lines.html">Metro Lines</a>
+            <a href="estimator.html">Journey Estimator</a>
+            <a href="about.html">About</a>
+          </nav>
+        </div>
+
+        <div class="footer-credits-bar">
+          <div class="footer-credits-equal" aria-label="Project acknowledgements">
+            <div class="footer-credit-item">CMR School, Kundapally</div>
+            <div class="footer-credit-item">Powered by Oroindia.com</div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          Independent educational companion project. Station lists reflect operational Red, Blue, and Green corridors; verify service notices with official Hyderabad Metro Rail sources.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

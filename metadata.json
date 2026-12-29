@@ -1,0 +1,6 @@
+{
+  "name": "Hyderabad Metro Smart Companion",
+  "description": "An interactive transit wayfinding companion for exploring Hyderabad Metro lines, viewing interchanges, and estimating journeys with animated route highlights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

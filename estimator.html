@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Journey Estimator · Hyderabad Metro Smart Companion</title>
+    <meta
+      name="description"
+      content="Plan Hyderabad Metro routes with animated corridor-highlight transitions, interchange instructions, station counts, and clearly labeled sample duration and fare estimates."
+    />
+    <meta property="og:title" content="Journey Estimator · Hyderabad Metro Smart Companion" />
+    <meta
+      property="og:description"
+      content="Select origin and destination stations to watch the animated route highlight across Red, Blue, and Green Lines."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="corridor-stripe" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link" aria-label="Hyderabad Metro Smart Companion home">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="#101920" />
+            <path d="M6 11H16L22 21H26" stroke="#c92a37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M6 21H12L17 11H26" stroke="#3aa0e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="20" y1="9" x2="20" y2="23" stroke="#2cb171" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="16.5" cy="14.5" r="2.2" fill="#f0a429" />
+          </svg>
+          <span>Hyderabad Metro</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="lines.html" class="nav-link">Lines</a>
+          <a href="estimator.html" class="nav-link" aria-current="page">Estimator</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="lines.html" class="btn btn--outline btn--sm">View Lines</a>
+        </div>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+        <div class="mobile-nav-list">
+          <a href="index.html">Home</a>
+          <a href="lines.html">Lines &amp; Map</a>
+          <a href="estimator.html" aria-current="page">Journey Estimator</a>
+          <a href="about.html">About</a>
+          <a href="lines.html" class="btn btn--outline">View Full Map</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="page-masthead">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Journey Estimator</span>
+          </nav>
+          <h1>Journey Time and Fare Estimator</h1>
+          <p>
+            Choose a starting station and destination to animate the shortest route across Hyderabad Metro corridors, inspect interchange points, and view sample travel time and fare estimates.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <!-- Clear Estimate Transparency Banner -->
+          <div class="estimate-disclaimer" role="note">
+            <span>
+              <strong>Sample Estimate Notice:</strong> Durations and fares calculated below are sample estimates derived from station count and approximate distance slabs—not official live tariffs. Verify exact current fares and train timings on official HMRL / L&amp;T Metro Rail Hyderabad channels before travelling.
+            </span>
+          </div>
+
+          <!-- Station Selector Form -->
+          <div class="planner-card">
+            <form id="estimator-form" novalidate>
+              <div class="planner-form-grid">
+                <div class="field-group">
+                  <label class="field-label" for="origin-select">Starting station</label>
+                  <input
+                    id="origin-search"
+                    class="field-search"
+                    type="search"
+                    placeholder="Filter stations (e.g. Miyapur, Ameerpet)"
+                    aria-label="Filter starting stations"
+                    autocomplete="off"
+                  />
+                  <select id="origin-select" class="field-select" required>
+                    <option value="">Select a station...</option>
+                  </select>
+                </div>
+
+                <button
+                  type="button"
+                  id="swap-btn"
+                  class="swap-btn"
+                  title="Swap origin and destination"
+                  aria-label="Swap starting station and destination"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                    <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                  </svg>
+                </button>
+
+                <div class="field-group">
+                  <label class="field-label" for="dest-select">Destination station</label>
+                  <input
+                    id="dest-search"
+                    class="field-search"
+                    type="search"
+                    placeholder="Filter stations (e.g. HITEC City, MGBS)"
+                    aria-label="Filter destination stations"
+                    autocomplete="off"
+                  />
+                  <select id="dest-select" class="field-select" required>
+                    <option value="">Select a station...</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="planner-actions-row">
+                <div class="planner-buttons">
+                  <button type="submit" class="btn btn--primary">Calculate Route</button>
+                  <button type="button" id="reset-btn" class="btn btn--outline">Reset</button>
+                </div>
+
+                <div class="sample-trips" aria-label="Quick sample trips">
+                  <span>Try:</span>
+                  <button type="button" class="sample-btn" data-sample-trip="miyapur,hitec-city">Miyapur → HITEC City</button>
+                  <button type="button" class="sample-btn" data-sample-trip="lb-nagar,parade-ground">L.B. Nagar → Parade Ground</button>
+                  <button type="button" class="sample-btn" data-sample-trip="nagole,raidurg">Nagole → Raidurg</button>
+                  <button type="button" class="sample-btn" data-sample-trip="mgbs,secunderabad-west">MGBS → Sec'bad West</button>
+                </div>
+              </div>
+
+              <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Departure-Style Summary Readout (Injected by script.js) -->
+          <div id="results-summary" aria-live="polite"></div>
+
+          <!-- Animated Route-Highlight Schematic Map -->
+          <div class="map-card">
+            <div class="map-card-header">
+              <h2 class="map-card-title">Animated Route-Highlight Map</h2>
+              <div class="map-legend">
+                <span class="legend-item"><span class="legend-dot legend-dot--origin"></span>Origin</span>
+                <span class="legend-item"><span class="legend-dot legend-dot--dest"></span>Destination</span>
+                <span class="legend-item"><span class="legend-dot legend-dot--interchange"></span>Interchange</span>
+              </div>
+            </div>
+            <div id="estimator-map-stage" class="map-stage">
+              <div id="estimator-map-tooltip" class="map-tooltip" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Focused Step-by-Step Animated Route Strip -->
+          <div id="journey-strip"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">Hyderabad Metro Smart Companion</div>
+            <p class="footer-summary">
+              A static transit-wayfinding companion built to make Hyderabad Metro lines, interchanges, and journey planning clear for everyday commuters and first-time passengers.
+            </p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="lines.html">Metro Lines</a>
+            <a href="estimator.html">Journey Estimator</a>
+            <a href="about.html">About</a>
+          </nav>
+        </div>
+
+        <div class="footer-credits-bar">
+          <div class="footer-credits-equal" aria-label="Project acknowledgements">
+            <div class="footer-credit-item">CMR School, Kundapally</div>
+            <div class="footer-credit-item">Powered by Oroindia.com</div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          Independent educational companion project. All journey durations and fares shown on this page are clearly labeled sample estimates—verify current official fares before travelling.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

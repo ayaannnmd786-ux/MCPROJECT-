@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About · Hyderabad Metro Smart Companion</title>
+    <meta
+      name="description"
+      content="Learn about the purpose of Hyderabad Metro Smart Companion, accessible transit information design, route visualization methodology, and project acknowledgements."
+    />
+    <meta property="og:title" content="About · Hyderabad Metro Smart Companion" />
+    <meta
+      property="og:description"
+      content="Why clear public transport wayfinding matters and how this static companion visualizes Hyderabad Metro routes."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="corridor-stripe" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link" aria-label="Hyderabad Metro Smart Companion home">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="#101920" />
+            <path d="M6 11H16L22 21H26" stroke="#c92a37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M6 21H12L17 11H26" stroke="#3aa0e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="20" y1="9" x2="20" y2="23" stroke="#2cb171" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="16.5" cy="14.5" r="2.2" fill="#f0a429" />
+          </svg>
+          <span>Hyderabad Metro</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="lines.html" class="nav-link">Lines</a>
+          <a href="estimator.html" class="nav-link">Estimator</a>
+          <a href="about.html" class="nav-link" aria-current="page">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="estimator.html" class="btn btn--primary btn--sm">Plan Journey</a>
+        </div>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+        <div class="mobile-nav-list">
+          <a href="index.html">Home</a>
+          <a href="lines.html">Lines &amp; Map</a>
+          <a href="estimator.html">Journey Estimator</a>
+          <a href="about.html" aria-current="page">About</a>
+          <a href="estimator.html" class="btn btn--primary">Plan Journey</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="page-masthead">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>About the Project</span>
+          </nav>
+          <h1>About Hyderabad Metro Smart Companion</h1>
+          <p>
+            Designed around the clarity of real station signage, this static multi-page web companion helps students, visitors, and daily commuters understand Hyderabad Metro routes quickly and confidently.
+          </p>
+        </div>
+      </section>
+
+      <!-- Purpose & Accessibility Narrative -->
+      <section class="section">
+        <div class="container about-split">
+          <div class="prose-block">
+            <span class="section-kicker">Project Purpose</span>
+            <h2 class="section-title" style="margin-bottom:16px;">Why accessible public transport information matters</h2>
+            <p>
+              Modern urban rail networks save significant travel time—but only when passengers can read the map easily, identify which direction to board, and spot interchange stations before reaching a busy platform.
+            </p>
+            <p>
+              Hyderabad Metro Smart Companion brings the Red, Blue, and Green Lines into a calm, structured wayfinding layout modeled on platform information boards. Color coding is always paired with corridor names, terminal labels, and clear text indicators so information remains legible for everyone.
+            </p>
+            <p>
+              Built entirely with standard HTML, CSS, and vanilla JavaScript, the website runs cleanly without a backend, external frameworks, or heavy downloads—making it fast and dependable across desktops, tablets, and mobile screens.
+            </p>
+          </div>
+
+          <aside class="facts-panel" aria-label="Project overview facts">
+            <h3>Network coverage in this companion</h3>
+            <ul class="facts-list tabular">
+              <li><span>Operational corridors</span><strong>3 (Red, Blue, Green)</strong></li>
+              <li><span>Unique stations mapped</span><strong>56 stations</strong></li>
+              <li><span>Interchange hubs</span><strong>Ameerpet, MGBS, Parade Ground</strong></li>
+              <li><span>Routing method</span><strong>Shortest-path graph search</strong></li>
+              <li><span>Architecture</span><strong>Static HTML, CSS &amp; vanilla JS</strong></li>
+              <li><span>Fare &amp; time basis</span><strong>Sample estimates (verify officially)</strong></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Features Explained</span>
+              <h2 class="section-title">How the companion supports your journey</h2>
+            </div>
+          </div>
+
+          <div class="numbered-list">
+            <div class="numbered-item">
+              <div class="numbered-index">01. CORRIDOR EXPLORATION</div>
+              <h3>Ordered station directories</h3>
+              <p>
+                On the Lines page, each corridor presents its stations in accurate travel order from start terminal to end terminal, paired with corridor filtering and an interactive station detail inspector.
+              </p>
+            </div>
+
+            <div class="numbered-item">
+              <div class="numbered-index">02. ROUTE-HIGHLIGHT TRANSITIONS</div>
+              <h3>Animated path visualization</h3>
+              <p>
+                When you choose an origin and destination in the estimator, the schematic network dims unselected lines while animating your active route path, highlighting origin, destination, and transfer markers.
+              </p>
+            </div>
+
+            <div class="numbered-item">
+              <div class="numbered-index">03. TRANSPARENT ESTIMATES</div>
+              <h3>Sample duration and fare logic</h3>
+              <p>
+                The estimator counts exact stops and applies a small transfer buffer (~4 minutes per interchange) plus distance-slab sample fares. Every figure is labeled as an estimate so riders confirm current official rates.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Transparency -->
+      <section class="section">
+        <div class="container about-split">
+          <div class="prose-block">
+            <span class="section-kicker">Data Transparency</span>
+            <h2 class="section-title" style="margin-bottom:16px;">Verification and official sources</h2>
+            <p>
+              Station sequences and interchange points follow the operational Red Line (Miyapur to L.B. Nagar), Blue Line (Nagole to Raidurg), and Green Line (JBS Parade Ground to MG Bus Station) layout. No fictional stations or unverified live schedules are included.
+            </p>
+            <p>
+              Because transit fares, smart-card discounts, and special-event operating hours can change over time, passengers should consult official Hyderabad Metro Rail sources (such as <strong>ltmetro.com</strong> and <strong>hmrl.co.in</strong>) prior to travel.
+            </p>
+          </div>
+
+          <div class="facts-panel">
+            <h3>Start planning your trip</h3>
+            <p style="margin:0 0 18px;font-size:0.94rem;color:var(--ink-secondary);">
+              Jump straight to the interactive schematic map or animate a sample route across corridors.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="estimator.html" class="btn btn--primary">Open Journey Estimator</a>
+              <a href="lines.html" class="btn btn--outline">Explore Metro Lines</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Equal Project Acknowledgements -->
+      <section class="section section--surface" aria-labelledby="acknowledgements-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Project Credits</span>
+              <h2 id="acknowledgements-heading" class="section-title">Acknowledgements</h2>
+              <p class="section-lead">
+                Hyderabad Metro Smart Companion is credited equally to the following school and partner.
+              </p>
+            </div>
+          </div>
+
+          <div class="credits-equal-grid">
+            <div class="credit-equal-card">CMR School, Kundapally</div>
+            <div class="credit-equal-card">Powered by Oroindia.com</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">Hyderabad Metro Smart Companion</div>
+            <p class="footer-summary">
+              A static transit-wayfinding companion built to make Hyderabad Metro lines, interchanges, and journey planning clear for everyday commuters and first-time passengers.
+            </p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="lines.html">Metro Lines</a>
+            <a href="estimator.html">Journey Estimator</a>
+            <a href="about.html">About</a>
+          </nav>
+        </div>
+
+        <div class="footer-credits-bar">
+          <div class="footer-credits-equal" aria-label="Project acknowledgements">
+            <div class="footer-credit-item">CMR School, Kundapally</div>
+            <div class="footer-credit-item">Powered by Oroindia.com</div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          Independent educational companion project. Fares and durations displayed in the estimator are sample estimates—verify current details with official Hyderabad Metro Rail sources.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

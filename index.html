@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hyderabad Metro Smart Companion</title>
+    <meta
+      name="description"
+      content="An interactive transit wayfinding companion for exploring Hyderabad Metro lines, viewing interchanges, and estimating journeys with animated route highlights."
+    />
+    <meta property="og:title" content="Hyderabad Metro Smart Companion" />
+    <meta
+      property="og:description"
+      content="Explore Red, Blue, and Green corridors, inspect interchange stations, and visualize journeys across Hyderabad Metro."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="corridor-stripe" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link" aria-label="Hyderabad Metro Smart Companion home">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="#101920" />
+            <path d="M6 11H16L22 21H26" stroke="#c92a37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M6 21H12L17 11H26" stroke="#3aa0e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="20" y1="9" x2="20" y2="23" stroke="#2cb171" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="16.5" cy="14.5" r="2.2" fill="#f0a429" />
+          </svg>
+          <span>Hyderabad Metro</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link" aria-current="page">Home</a>
+          <a href="lines.html" class="nav-link">Lines</a>
+          <a href="estimator.html" class="nav-link">Estimator</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="estimator.html" class="btn btn--primary btn--sm">Plan Journey</a>
+        </div>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+        <div class="mobile-nav-list">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="lines.html">Lines &amp; Map</a>
+          <a href="estimator.html">Journey Estimator</a>
+          <a href="about.html">About</a>
+          <a href="estimator.html" class="btn btn--primary">Plan Journey</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- Signboard Hero with Hyderabad Viaduct Silhouette & Interactive Mini Map -->
+      <section class="hero-board">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span>Smart Companion</span>
+              <span aria-hidden="true">·</span>
+              <span>Transit Wayfinding Guide</span>
+            </div>
+            <h1 class="hero-title">Hyderabad Metro Smart Companion</h1>
+            <p class="hero-copy">
+              A clear, signage-inspired passenger companion for navigating Hyderabad's three operational metro corridors. Inspect ordered station lists, locate interchange hubs, and preview routes with animated corridor highlights before you travel.
+            </p>
+            <div class="hero-actions">
+              <a href="estimator.html" class="btn btn--amber btn--lg">Open Journey Estimator</a>
+              <a href="lines.html" class="btn btn--outline-light btn--lg">Explore Metro Lines</a>
+            </div>
+            <div class="hero-corridor-key" aria-label="Operational corridors">
+              <span class="corridor-key-item">
+                <span class="line-swatch line-swatch--red" aria-hidden="true"></span>
+                Red Line · Miyapur–L.B. Nagar
+              </span>
+              <span class="corridor-key-item">
+                <span class="line-swatch line-swatch--blue" aria-hidden="true"></span>
+                Blue Line · Nagole–Raidurg
+              </span>
+              <span class="corridor-key-item">
+                <span class="line-swatch line-swatch--green" aria-hidden="true"></span>
+                Green Line · JBS–MGBS
+              </span>
+            </div>
+          </div>
+
+          <aside class="hero-map-panel" aria-label="Interactive network overview">
+            <div class="hero-map-top">
+              <strong>Network Overview</strong>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="sample-btn" data-preview-line="all" aria-pressed="true">All</button>
+                <button type="button" class="sample-btn" data-preview-line="red" aria-pressed="false">Red</button>
+                <button type="button" class="sample-btn" data-preview-line="blue" aria-pressed="false">Blue</button>
+                <button type="button" class="sample-btn" data-preview-line="green" aria-pressed="false">Green</button>
+              </div>
+            </div>
+
+            <svg
+              id="hero-mini-svg"
+              class="hero-map-svg"
+              viewBox="0 0 460 280"
+              role="img"
+              aria-label="Schematic preview showing Red, Blue, and Green corridors intersecting at Ameerpet, Parade Ground, and MGBS"
+            >
+              <rect x="0" y="0" width="460" height="280" rx="8" fill="#101920" />
+              <!-- Subtle grid -->
+              <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+                <line x1="0" y1="70" x2="460" y2="70" />
+                <line x1="0" y1="140" x2="460" y2="140" />
+                <line x1="0" y1="210" x2="460" y2="210" />
+                <line x1="115" y1="0" x2="115" y2="280" />
+                <line x1="230" y1="0" x2="230" y2="280" />
+                <line x1="345" y1="0" x2="345" y2="280" />
+              </g>
+              <!-- Stylized Hussain Sagar -->
+              <path d="M236,120 Q258,116 262,134 Q266,150 248,156 Q230,158 228,140 Z" fill="rgba(58,160,224,0.18)" stroke="rgba(58,160,224,0.38)" stroke-width="1" />
+              <text x="246" y="142" text-anchor="middle" fill="#7ebfe6" font-size="7.5" font-family="sans-serif" font-weight="600">Hussain Sagar</text>
+
+              <!-- Red Line -->
+              <polyline
+                data-mini-corridor="red"
+                points="44,44 184,124 222,190 294,190 402,248"
+                fill="none"
+                stroke="#e04350"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <!-- Blue Line -->
+              <polyline
+                data-mini-corridor="blue"
+                points="424,104 374,84 294,84 218,84 184,124 134,174 36,174"
+                fill="none"
+                stroke="#3aa0e0"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <!-- Green Line -->
+              <polyline
+                data-mini-corridor="green"
+                points="294,84 294,190"
+                fill="none"
+                stroke="#2cb171"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <!-- Terminal dots & labels -->
+              <g font-family="sans-serif" font-size="9.5" font-weight="700" fill="#e6edf0">
+                <circle cx="44" cy="44" r="5" fill="#101920" stroke="#e04350" stroke-width="2.5" />
+                <text x="54" y="47">Miyapur</text>
+
+                <circle cx="402" cy="248" r="5" fill="#101920" stroke="#e04350" stroke-width="2.5" />
+                <text x="392" y="264" text-anchor="end">L.B. Nagar</text>
+
+                <circle cx="424" cy="104" r="5" fill="#101920" stroke="#3aa0e0" stroke-width="2.5" />
+                <text x="414" y="121" text-anchor="end">Nagole</text>
+
+                <circle cx="36" cy="174" r="5" fill="#101920" stroke="#3aa0e0" stroke-width="2.5" />
+                <text x="36" y="192">Raidurg</text>
+                <text x="72" y="164" font-size="8.5" fill="#a8b9c2">HITEC City</text>
+                <circle cx="72" cy="174" r="3" fill="#3aa0e0" />
+              </g>
+
+              <!-- Interchange Hubs -->
+              <g font-family="sans-serif" font-size="9.5" font-weight="800" fill="#f0a429">
+                <circle cx="184" cy="124" r="7" fill="#ffffff" stroke="#101920" stroke-width="2" />
+                <circle cx="184" cy="124" r="3" fill="#f0a429" />
+                <text x="174" y="114" text-anchor="end">Ameerpet</text>
+
+                <circle cx="294" cy="84" r="7" fill="#ffffff" stroke="#101920" stroke-width="2" />
+                <circle cx="294" cy="84" r="3" fill="#f0a429" />
+                <text x="294" y="70" text-anchor="middle">Parade Ground / JBS</text>
+
+                <circle cx="294" cy="190" r="7" fill="#ffffff" stroke="#101920" stroke-width="2" />
+                <circle cx="294" cy="190" r="3" fill="#f0a429" />
+                <text x="306" y="193">MGBS</text>
+              </g>
+            </svg>
+
+            <div class="hero-map-foot">
+              <span id="hero-map-caption">All 3 corridors meeting at Ameerpet, MGBS, and Parade Ground</span>
+              <a href="lines.html">Full map →</a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Architectural Hyderabad Metro Viaduct + Landmark Silhouette Strip -->
+        <div class="hero-skyline" aria-hidden="true">
+          <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
+            <rect x="0" y="0" width="1440" height="54" fill="#0d151b" />
+            <!-- Elevated metro viaduct & piers -->
+            <line x1="0" y1="30" x2="1440" y2="30" stroke="rgba(255,255,255,0.16)" stroke-width="3" />
+            <g fill="rgba(255,255,255,0.1)">
+              <rect x="90" y="31" width="10" height="23" />
+              <rect x="260" y="31" width="10" height="23" />
+              <rect x="430" y="31" width="10" height="23" />
+              <rect x="600" y="31" width="10" height="23" />
+              <rect x="770" y="31" width="10" height="23" />
+              <rect x="940" y="31" width="10" height="23" />
+              <rect x="1110" y="31" width="10" height="23" />
+              <rect x="1280" y="31" width="10" height="23" />
+            </g>
+            <!-- Stylized Charminar silhouette (left-center) -->
+            <g transform="translate(310,6)" fill="rgba(255,255,255,0.12)">
+              <rect x="0" y="4" width="5" height="44" />
+              <rect x="35" y="4" width="5" height="44" />
+              <rect x="5" y="18" width="30" height="30" />
+              <path d="M12,48 L12,30 A8,8 0 0,1 28,30 L28,48 Z" fill="#0d151b" />
+              <circle cx="2.5" cy="4" r="3" />
+              <circle cx="37.5" cy="4" r="3" />
+            </g>
+            <!-- Sleek metro train silhouette on viaduct -->
+            <g transform="translate(650,18)">
+              <rect x="0" y="0" width="118" height="11" rx="4" fill="#d9e4ea" opacity="0.55" />
+              <rect x="4" y="3" width="108" height="3" rx="1" fill="#101920" opacity="0.7" />
+              <rect x="0" y="8" width="118" height="2" fill="#3aa0e0" opacity="0.9" />
+            </g>
+            <!-- Stylized Cable Bridge motif (right) -->
+            <g transform="translate(1010,2)" stroke="rgba(255,255,255,0.14)" stroke-width="1.3" fill="none">
+              <line x1="70" y1="0" x2="70" y2="52" stroke-width="3" />
+              <line x1="70" y1="4" x2="10" y2="30" />
+              <line x1="70" y1="8" x2="32" y2="30" />
+              <line x1="70" y1="12" x2="52" y2="30" />
+              <line x1="70" y1="4" x2="130" y2="30" />
+              <line x1="70" y1="8" x2="108" y2="30" />
+              <line x1="70" y1="12" x2="88" y2="30" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Full-Width Departure Metrics Row -->
+      <section class="metrics-strip" aria-label="Network summary figures">
+        <div class="container metrics-grid">
+          <div class="metric-cell">
+            <div class="metric-value tabular">3</div>
+            <div class="metric-label">Operational Corridors</div>
+            <div class="metric-note">Red, Blue &amp; Green Lines</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value tabular">56</div>
+            <div class="metric-label">Unique Stations</div>
+            <div class="metric-note">59 platform listings across lines</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value tabular">3</div>
+            <div class="metric-label">Interchange Hubs</div>
+            <div class="metric-note">Ameerpet, MGBS &amp; Parade Ground</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value tabular">~67 km</div>
+            <div class="metric-label">Network Span</div>
+            <div class="metric-note">Approximate combined length</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three Corridors Signboard Directory -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Corridor Directory</span>
+              <h2 class="section-title">Quick access to metro lines and stations</h2>
+              <p class="section-lead">
+                Select a corridor below to view its ordered station sequence, terminal stops, and transfer connections on the interactive map.
+              </p>
+            </div>
+            <a href="lines.html" class="btn btn--outline">View full network map</a>
+          </div>
+
+          <div class="corridor-boards">
+            <article class="corridor-board">
+              <div class="corridor-tag">
+                <span class="corridor-bar corridor-bar--red" aria-hidden="true"></span>
+                <span class="corridor-name">Red Line</span>
+                <span class="corridor-code">Corridor I</span>
+              </div>
+              <div class="corridor-route-info">
+                <h3>
+                  <span>Miyapur</span>
+                  <span class="route-arrow" aria-hidden="true">↔</span>
+                  <span>L.B. Nagar</span>
+                </h3>
+                <p>Connects western residential hubs through Kukatpally, Ameerpet, Assembly, and Nampally to MGBS and Dilsukhnagar.</p>
+                <div class="corridor-meta tabular">27 stations · Interchanges at Ameerpet (Blue) and MGBS (Green)</div>
+              </div>
+              <a href="lines.html?line=red" class="btn btn--outline btn--sm">Inspect Red Line</a>
+            </article>
+
+            <article class="corridor-board">
+              <div class="corridor-tag">
+                <span class="corridor-bar corridor-bar--blue" aria-hidden="true"></span>
+                <span class="corridor-name">Blue Line</span>
+                <span class="corridor-code">Corridor III</span>
+              </div>
+              <div class="corridor-route-info">
+                <h3>
+                  <span>Nagole</span>
+                  <span class="route-arrow" aria-hidden="true">↔</span>
+                  <span>Raidurg</span>
+                </h3>
+                <p>Links eastern Uppal and Secunderabad East via Parade Ground, Begumpet, and Ameerpet to Jubilee Hills, HITEC City, and Raidurg.</p>
+                <div class="corridor-meta tabular">23 stations · Interchanges at Parade Ground (Green) and Ameerpet (Red)</div>
+              </div>
+              <a href="lines.html?line=blue" class="btn btn--outline btn--sm">Inspect Blue Line</a>
+            </article>
+
+            <article class="corridor-board">
+              <div class="corridor-tag">
+                <span class="corridor-bar corridor-bar--green" aria-hidden="true"></span>
+                <span class="corridor-name">Green Line</span>
+                <span class="corridor-code">Corridor II</span>
+              </div>
+              <div class="corridor-route-info">
+                <h3>
+                  <span>JBS Parade Ground</span>
+                  <span class="route-arrow" aria-hidden="true">↔</span>
+                  <span>MG Bus Station (MGBS)</span>
+                </h3>
+                <p>Central north-south link serving Secunderabad West, Gandhi Hospital, R.T.C. X Roads, Chikkadpally, Narayanaguda, and Sultan Bazaar.</p>
+                <div class="corridor-meta tabular">9 stations · Interchanges at Parade Ground (Blue) and MGBS (Red)</div>
+              </div>
+              <a href="lines.html?line=green" class="btn btn--outline btn--sm">Inspect Green Line</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Sample Journeys Launcher -->
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Interactive Route Preview</span>
+              <h2 class="section-title">Try a common commuter journey</h2>
+              <p class="section-lead">
+                Open the journey estimator with pre-selected stations to watch the animated route highlight and inspect transfer steps.
+              </p>
+            </div>
+            <a href="estimator.html" class="btn btn--primary">Custom journey →</a>
+          </div>
+
+          <div class="quick-routes-grid">
+            <a href="estimator.html?from=miyapur&amp;to=hitec-city" class="quick-route-link">
+              <div>
+                <div class="quick-route-pair">Miyapur → HITEC City</div>
+                <div class="quick-route-detail">Red Line to Blue Line · Transfer at Ameerpet</div>
+              </div>
+              <span class="quick-route-cta">Preview route →</span>
+            </a>
+
+            <a href="estimator.html?from=lb-nagar&amp;to=secunderabad-east" class="quick-route-link">
+              <div>
+                <div class="quick-route-pair">L.B. Nagar → Secunderabad East</div>
+                <div class="quick-route-detail">Red Line to Green Line to Blue Line · Optimal path</div>
+              </div>
+              <span class="quick-route-cta">Preview route →</span>
+            </a>
+
+            <a href="estimator.html?from=nagole&amp;to=raidurg" class="quick-route-link">
+              <div>
+                <div class="quick-route-pair">Nagole → Raidurg</div>
+                <div class="quick-route-detail">Direct Blue Line · Full corridor east to west</div>
+              </div>
+              <span class="quick-route-cta">Preview route →</span>
+            </a>
+
+            <a href="estimator.html?from=parade-ground&amp;to=mgbs" class="quick-route-link">
+              <div>
+                <div class="quick-route-pair">JBS Parade Ground → MGBS</div>
+                <div class="quick-route-detail">Direct Green Line · North-south central connector</div>
+              </div>
+              <span class="quick-route-cta">Preview route →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Passenger Information Board -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Passenger Guidance</span>
+              <h2 class="section-title">How this companion helps you plan</h2>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-block">
+              <h3>Before entering the station</h3>
+              <p>Check your corridor direction using the terminal station names shown on overhead concourse signs before tapping in.</p>
+              <ul class="info-list">
+                <li><strong>Red Line signs</strong> read toward Miyapur or L.B. Nagar.</li>
+                <li><strong>Blue Line signs</strong> read toward Nagole or Raidurg.</li>
+                <li><strong>Green Line signs</strong> read toward JBS Parade Ground or MGBS.</li>
+              </ul>
+            </div>
+
+            <div class="info-block">
+              <h3>Changing lines without exiting</h3>
+              <p>Hyderabad Metro's three interchange stations allow transfers inside the paid concourse area—follow overhead corridor color bands.</p>
+              <ul class="info-list">
+                <li><strong>Ameerpet:</strong> Switch between Red and Blue Lines.</li>
+                <li><strong>MG Bus Station (MGBS):</strong> Switch between Red and Green Lines.</li>
+                <li><strong>Parade Ground / JBS:</strong> Switch between Blue and Green Lines.</li>
+              </ul>
+            </div>
+
+            <div class="info-block">
+              <h3>Sample fares and timing disclaimer</h3>
+              <p>This static companion provides sample distance-based fare estimates and travel time approximations to assist journey planning.</p>
+              <p class="info-note">Always verify exact current fares, first/last train timings, and service advisories via official L&amp;T Metro Rail Hyderabad (ltmetro.com) or HMRL (hmrl.co.in) channels.</p>
+            </div>
+
+            <div class="info-block">
+              <h3>Ticketing and accessibility tips</h3>
+              <p>Stations generally support single-journey QR tickets, smart cards, lift access between street and platform levels, and tactile paving.</p>
+              <ul class="info-list">
+                <li>Smart cards commonly reduce fare slightly compared to single tokens/QR tickets.</li>
+                <li>Allow a few extra minutes when transferring during peak commute hours.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">Hyderabad Metro Smart Companion</div>
+            <p class="footer-summary">
+              A static transit-wayfinding companion built to make Hyderabad Metro lines, interchanges, and journey planning clear for everyday commuters and first-time passengers.
+            </p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="lines.html">Metro Lines</a>
+            <a href="estimator.html">Journey Estimator</a>
+            <a href="about.html">About</a>
+          </nav>
+        </div>
+
+        <div class="footer-credits-bar">
+          <div class="footer-credits-equal" aria-label="Project acknowledgements">
+            <div class="footer-credit-item">CMR School, Kundapally</div>
+            <div class="footer-credit-item">Powered by Oroindia.com</div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          Independent educational companion project. Fares and durations displayed in the estimator are sample estimates—verify current details with official Hyderabad Metro Rail sources.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
